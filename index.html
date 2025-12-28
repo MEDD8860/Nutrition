@@ -1,0 +1,3216 @@
+<!DOCTYPE html>
+<!-- saved from url=(0042)http://hku8860nutritiongame.site/game.html -->
+<html lang="zh-Hant"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>我的均衡餐盤 - 營養學習遊戲</title>
+    <style>
+        /* 全局樣式 */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: "Comic Sans MS", "圓體", "Yuanti SC", "Arial Rounded MT Bold", sans-serif;
+            background-color: #ffecf5;
+            color: #333;
+            line-height: 1.6;
+            padding: 10px;
+        }
+        
+        /* 標題樣式 */
+        header {
+            background: linear-gradient(135deg, #ff9ed8 0%, #a6e3ff 100%);
+            padding: 20px;
+            text-align: center;
+            border-bottom: 5px solid #ff66b2;
+            border-radius: 20px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            margin-bottom: 20px;
+            position: relative;
+        }
+        
+        .header-buttons {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            display: flex;
+            gap: 10px;
+        }
+        
+        .header-btn {
+            background-color: rgba(255, 255, 255, 0.8);
+            border: 2px solid #ff66b2;
+            border-radius: 10px;
+            padding: 8px 12px;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .header-btn:hover {
+            background-color: white;
+            transform: translateY(-2px);
+        }
+        
+        h1 {
+            font-size: 2.8rem;
+            color: #ff3399;
+            text-shadow: 3px 3px 0 #ffcc00, 5px 5px 0 rgba(0, 0, 0, 0.1);
+            margin-bottom: 10px;
+        }
+        
+        h2 {
+            font-size: 1.8rem;
+            color: #ff6600;
+            margin: 15px 0;
+            text-align: center;
+        }
+        
+        /* 主容器 */
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 10px;
+        }
+        
+        /* 介紹區域 */
+        .intro {
+            background-color: #fff9c4;
+            border: 4px solid #ffcc00;
+            border-radius: 20px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 6px 0 #ff9900;
+        }
+        
+        .intro p {
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+            color: #663300;
+        }
+        
+        /* 遊戲區域 */
+        .game-container {
+            display: flex;
+            gap: 20px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        
+        /* 左側區域 - 顧客 */
+        .left-panel {
+            flex: 1;
+            min-width: 320px;
+            max-width: 380px;
+            background-color: #c2f0ff;
+            border: 4px solid #3399ff;
+            border-radius: 20px;
+            padding: 20px;
+            box-shadow: 0 6px 0 #0066cc;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .customer-info {
+            background-color: #fff;
+            border: 3px solid #ff66b2;
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 20px;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        
+        .customer-avatar {
+            width: 150px;
+            height: 150px;
+            margin: 0 auto 15px;
+            background-color: #ffe6f2;
+            border: 4px solid #ff3399;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+        }
+        
+        .customer-name {
+            font-size: 1.8rem;
+            color: #ff3399;
+            margin-bottom: 10px;
+            font-weight: bold;
+        }
+        
+        .customer-need {
+            font-size: 1.4rem;
+            color: #666;
+            margin-bottom: 15px;
+            font-style: italic;
+        }
+        
+        .customer-detail {
+            font-size: 1.2rem;
+            color: #444;
+            background-color: #f9f9f9;
+            padding: 15px;
+            border-radius: 10px;
+            border-left: 4px solid #ff66b2;
+            width: 100%;
+        }
+        
+        /* 中央區域 - 餐盤 */
+        .center-panel {
+            flex: 1;
+            min-width: 350px;
+            max-width: 500px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .plate-container {
+            width: 100%;
+            max-width: 450px;
+            height: 380px;
+            background-color: #e6f7ff;
+            border: 8px solid #66ccff;
+            border-radius: 50% / 40%;
+            box-shadow: 0 8px 0 #3399ff, inset 0 0 20px rgba(0, 0, 0, 0.1);
+            display: flex;
+            flex-wrap: wrap;
+            align-content: flex-start;
+            padding: 35px;
+            gap: 15px;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .plate-item {
+            width: 75px;
+            height: 75px;
+            background-color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            box-shadow: 0 3px 0 rgba(0, 0, 0, 0.2);
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+        
+        .plate-item:hover {
+            transform: scale(1.1);
+        }
+        
+        /* 刪除提示區域 */
+        .delete-tip {
+            width: 100%;
+            height: 60px;
+            background-color: #e6f7ff;
+            border: 2px dashed #3399ff;
+            border-radius: 15px;
+            margin-top: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            color: #3399ff;
+            text-align: center;
+            padding: 10px;
+        }
+        
+        /* 右側區域 - 反饋 */
+        .right-panel {
+            flex: 1;
+            min-width: 320px;
+            max-width: 380px;
+            background-color: #e1f5fe;
+            border: 4px solid #00bcd4;
+            border-radius: 20px;
+            padding: 20px;
+            box-shadow: 0 6px 0 #0097a7;
+            display: flex;
+            flex-direction: column;
+            min-height: 500px;
+        }
+        
+        .nutrition-analyzer {
+            background-color: white;
+            border: 3px solid #4db6ac;
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+        
+        .analyzer-title {
+            font-size: 1.6rem;
+            color: #00796b;
+            margin-bottom: 20px;
+            text-align: center;
+            font-weight: bold;
+        }
+        
+        .category-meter {
+            margin-bottom: 15px;
+        }
+        
+        .category-name {
+            font-size: 1.3rem;
+            margin-bottom: 8px;
+            color: #555;
+            font-weight: bold;
+        }
+        
+        .meter-bar {
+            display: flex;
+            gap: 5px;
+        }
+        
+        .meter-dot {
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            background-color: #e0e0e0;
+            transition: all 0.5s ease;
+        }
+        
+        .meter-dot.active {
+            background-color: #4caf50;
+            transform: scale(1.2);
+        }
+        
+        .grains-meter .meter-dot.active {
+            background-color: #ffcc00;
+        }
+        
+        .vegetables-meter .meter-dot.active {
+            background-color: #66bb6a;
+        }
+        
+        .fruits-meter .meter-dot.active {
+            background-color: #ffb74d;
+        }
+        
+        .proteins-meter .meter-dot.active {
+            background-color: #ef5350;
+        }
+        
+        .feedback-box {
+            background-color: white;
+            border: 3px solid #ff9800;
+            border-radius: 15px;
+            padding: 20px;
+            flex: 1;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 150px;
+        }
+        
+        .feedback-text {
+            color: #e65100;
+            text-align: center;
+            width: 100%;
+            font-size: 1.3rem;
+            transition: font-size 0.3s;
+        }
+        
+        .feedback-text.small {
+            font-size: 1.1rem;
+        }
+        
+        .feedback-text.smaller {
+            font-size: 1rem;
+        }
+        
+        .action-buttons {
+            display: flex;
+            gap: 15px;
+            margin-top: auto;
+        }
+        
+        .btn {
+            flex: 1;
+            padding: 18px;
+            border: none;
+            border-radius: 15px;
+            font-size: 1.4rem;
+            font-family: inherit;
+            cursor: pointer;
+            box-shadow: 0 4px 0 rgba(0, 0, 0, 0.2);
+            transition: all 0.2s;
+            font-weight: bold;
+        }
+        
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 0 rgba(0, 0, 0, 0.2);
+        }
+        
+        .btn:active {
+            transform: translateY(2px);
+            box-shadow: 0 2px 0 rgba(0, 0, 0, 0.2);
+        }
+        
+        .btn-complete {
+            background-color: #4caf50;
+            color: white;
+        }
+        
+        .btn-reset {
+            background-color: #ff9800;
+            color: white;
+        }
+        
+        /* 食物庫區域 */
+        .food-library-container {
+            background-color: #fff9c4;
+            border: 4px solid #ffcc00;
+            border-radius: 20px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 6px 0 #ff9900;
+        }
+        
+        .food-library {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+        }
+        
+        .food-category {
+            background-color: white;
+            border-radius: 15px;
+            padding: 15px;
+            box-shadow: 0 4px 0 rgba(0, 0, 0, 0.1);
+        }
+        
+        .category-title {
+            font-size: 1.4rem;
+            margin-bottom: 15px;
+            padding: 10px;
+            border-radius: 10px;
+            text-align: center;
+        }
+        
+        .grains .category-title {
+            background-color: #fff9c4;
+            border: 2px solid #ffcc00;
+            color: #996600;
+        }
+        
+        .vegetables .category-title {
+            background-color: #e8f5e9;
+            border: 2px solid #66bb6a;
+            color: #2e7d32;
+        }
+        
+        .fruits .category-title {
+            background-color: #fff3e0;
+            border: 2px solid #ffb74d;
+            color: #ef6c00;
+        }
+        
+        .proteins .category-title {
+            background-color: #ffebee;
+            border: 2px solid #ef5350;
+            color: #c62828;
+        }
+        
+        .food-items {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            justify-content: center;
+        }
+        
+        .food-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            width: 80px;
+            cursor: grab;
+            transition: transform 0.2s;
+            position: relative;
+        }
+        
+        .food-item:hover {
+            transform: scale(1.1);
+        }
+        
+        .food-emoji {
+            width: 70px;
+            height: 70px;
+            background-color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            box-shadow: 0 3px 0 rgba(0, 0, 0, 0.2);
+            margin-bottom: 5px;
+        }
+        
+        .food-name {
+            font-size: 0.9rem;
+            text-align: center;
+            color: #555;
+        }
+        
+        .food-item.grains .food-emoji {
+            border: 3px solid #ffcc00;
+        }
+        
+        .food-item.vegetables .food-emoji {
+            border: 3px solid #66bb6a;
+        }
+        
+        .food-item.fruits .food-emoji {
+            border: 3px solid #ffb74d;
+        }
+        
+        .food-item.proteins .food-emoji {
+            border: 3px solid #ef5350;
+        }
+        
+        .food-library-tip {
+            text-align: center;
+            font-size: 1.1rem;
+            color: #996600;
+            margin-top: 10px;
+            font-style: italic;
+        }
+        
+        /* 食物資訊卡 */
+        .food-info-card {
+            display: none;
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background-color: white;
+            border: 4px solid #4db6ac;
+            border-radius: 15px;
+            padding: 20px;
+            max-width: 300px;
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+            z-index: 200;
+        }
+        
+        .food-info-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+        
+        .food-info-emoji {
+            font-size: 2.5rem;
+            margin-right: 15px;
+        }
+        
+        .food-info-name {
+            font-size: 1.5rem;
+            color: #333;
+            font-weight: bold;
+        }
+        
+        .food-info-description {
+            font-size: 1.1rem;
+            color: #555;
+            line-height: 1.5;
+        }
+        
+        .food-info-close {
+            position: absolute;
+            top: 10px;
+            right: 15px;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #999;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: #f0f0f0;
+            transition: all 0.3s;
+        }
+        
+        .food-info-close:hover {
+            color: #333;
+            background-color: #e0e0e0;
+        }
+        
+        /* 顧客列表區域 */
+        .customer-list-container {
+            background-color: #e1f5fe;
+            border: 4px solid #00bcd4;
+            border-radius: 20px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 6px 0 #0097a7;
+            display: none;
+        }
+        
+        .customer-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 15px;
+            margin-top: 15px;
+        }
+        
+        .customer-list-item {
+            background-color: white;
+            border-radius: 15px;
+            padding: 15px;
+            display: flex;
+            align-items: center;
+            box-shadow: 0 3px 0 rgba(0, 0, 0, 0.1);
+            transition: transform 0.2s;
+            cursor: pointer;
+        }
+        
+        .customer-list-item:hover {
+            transform: translateY(-3px);
+        }
+        
+        .customer-list-avatar {
+            width: 50px;
+            height: 50px;
+            background-color: #ffe6f2;
+            border: 2px solid #ff3399;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            margin-right: 15px;
+        }
+        
+        .customer-list-info {
+            flex: 1;
+        }
+        
+        .customer-list-name {
+            font-size: 1.1rem;
+            font-weight: bold;
+            color: #ff3399;
+            margin-bottom: 5px;
+        }
+        
+        .customer-list-stars {
+            font-size: 1.3rem;
+            color: #ffcc00;
+        }
+        
+        /* 結果彈窗 */
+        .result-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            z-index: 100;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .modal-content {
+            background-color: #fff9c4;
+            border: 6px solid #ffcc00;
+            border-radius: 25px;
+            padding: 30px;
+            max-width: 500px;
+            text-align: center;
+            box-shadow: 0 10px 0 #ff9900;
+            animation: popIn 0.5s ease-out;
+            position: relative;
+        }
+        
+        @keyframes popIn {
+            0% { transform: scale(0.5); opacity: 0; }
+            70% { transform: scale(1.05); }
+            100% { transform: scale(1); opacity: 1; }
+        }
+        
+        .modal-close {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #999;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: #f0f0f0;
+            transition: all 0.3s;
+        }
+        
+        .modal-close:hover {
+            color: #333;
+            background-color: #e0e0e0;
+        }
+        
+        .stars {
+            font-size: 3rem;
+            color: #ffcc00;
+            margin: 15px 0;
+        }
+        
+        .star {
+            display: inline-block;
+            opacity: 0;
+            transform: translateY(20px);
+        }
+        
+        .star.fly-in {
+            animation: flyIn 0.5s forwards;
+        }
+        
+        @keyframes flyIn {
+            0% { opacity: 0; transform: translateY(20px) scale(0.5); }
+            70% { transform: translateY(-5px) scale(1.1); }
+            100% { opacity: 1; transform: translateY(0) scale(1); }
+        }
+        
+        .result-title {
+            font-size: 2rem;
+            color: #ff6600;
+            margin-bottom: 15px;
+        }
+        
+        .result-message {
+            font-size: 1.3rem;
+            color: #663300;
+            margin-bottom: 20px;
+        }
+        
+        .improvement-tips {
+            background-color: #fff3e0;
+            border: 2px solid #ffb74d;
+            border-radius: 10px;
+            padding: 15px;
+            margin: 15px 0;
+            text-align: left;
+        }
+        
+        .improvement-tips h3 {
+            color: #e65100;
+            margin-bottom: 10px;
+        }
+        
+        .improvement-tips ul {
+            padding-left: 20px;
+        }
+        
+        .improvement-tips li {
+            margin-bottom: 8px;
+            font-size: 1.1rem;
+        }
+        
+        .modal-buttons {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+        }
+        
+        .btn-retry {
+            background-color: #ff9800;
+            color: white;
+            padding: 12px 25px;
+            font-size: 1.3rem;
+        }
+        
+        .btn-next {
+            background-color: #ff66b2;
+            color: white;
+            padding: 12px 25px;
+            font-size: 1.3rem;
+        }
+        
+        .btn-customer-list {
+            background-color: #00bcd4;
+            color: white;
+            padding: 12px 25px;
+            font-size: 1.3rem;
+        }
+        
+        /* 新頁面樣式 */
+        .page-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .page-content {
+            background-color: white;
+            border: 6px solid #ffcc00;
+            border-radius: 25px;
+            padding: 30px;
+            max-width: 800px;
+            max-height: 80vh;
+            overflow-y: auto;
+            box-shadow: 0 10px 0 #ff9900;
+            animation: popIn 0.5s ease-out;
+            position: relative;
+        }
+        
+        .page-title {
+            font-size: 2.2rem;
+            color: #ff6600;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        
+        .page-close {
+            position: absolute;
+            top: 15px;
+            right: 20px;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #999;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: #f0f0f0;
+            transition: all 0.3s;
+        }
+        
+        .page-close:hover {
+            color: #333;
+            background-color: #e0e0e0;
+        }
+        
+        /* 食物小百科樣式 */
+        .food-categories {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+        
+        .food-category-btn {
+            background-color: #fff9c4;
+            border: 3px solid #ffcc00;
+            border-radius: 15px;
+            padding: 10px 15px;
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .food-category-btn.active {
+            background-color: #ffcc00;
+            color: white;
+        }
+        
+        .food-pedia-items {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .food-pedia-item {
+            background-color: white;
+            border-radius: 15px;
+            padding: 15px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            box-shadow: 0 3px 0 rgba(0, 0, 0, 0.1);
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+        
+        .food-pedia-item:hover {
+            transform: translateY(-3px);
+        }
+        
+        .food-pedia-emoji {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+        
+        .food-pedia-name {
+            font-size: 1rem;
+            text-align: center;
+            color: #333;
+        }
+        
+        /* 健康餐盤秘密樣式 */
+        .plate-secret {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        
+        .plate-image {
+            width: 300px;
+            height: 300px;
+            background-color: #e6f7ff;
+            border: 8px solid #66ccff;
+            border-radius: 50% / 40%;
+            position: relative;
+            margin-bottom: 20px;
+        }
+        
+        .plate-section {
+            position: absolute;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            text-align: center;
+        }
+        
+        .plate-vegetables {
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 50%;
+            background-color: rgba(102, 187, 106, 0.7);
+            border-radius: 50% 50% 0 0;
+        }
+        
+        .plate-grains {
+            bottom: 0;
+            left: 0;
+            width: 50%;
+            height: 50%;
+            background-color: rgba(255, 204, 0, 0.7);
+            border-radius: 0 0 0 50%;
+        }
+        
+        .plate-proteins {
+            bottom: 0;
+            right: 0;
+            width: 50%;
+            height: 50%;
+            background-color: rgba(239, 83, 80, 0.7);
+            border-radius: 0 0 50% 0;
+        }
+        
+        .water-cup {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-top: 20px;
+            padding: 15px;
+            background-color: #e1f5fe;
+            border-radius: 15px;
+        }
+        
+        .water-emoji {
+            font-size: 3rem;
+        }
+        
+        .water-text {
+            font-size: 1.2rem;
+        }
+        
+        /* 成就室樣式 */
+        .achievement-section {
+            margin-bottom: 30px;
+        }
+        
+        .achievement-title {
+            font-size: 1.5rem;
+            color: #ff3399;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+        
+        .achievement-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            gap: 15px;
+        }
+        
+        .achievement-item {
+            background-color: white;
+            border-radius: 15px;
+            padding: 15px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            box-shadow: 0 3px 0 rgba(0, 0, 0, 0.1);
+            transition: transform 0.2s;
+        }
+        
+        .achievement-item:hover {
+            transform: translateY(-3px);
+        }
+        
+        .achievement-emoji {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+        
+        .achievement-name {
+            font-size: 1rem;
+            text-align: center;
+            color: #333;
+            margin-bottom: 5px;
+        }
+        
+        .achievement-desc {
+            font-size: 0.8rem;
+            text-align: center;
+            color: #666;
+        }
+        
+        .achievement-item.locked {
+            opacity: 0.5;
+            filter: grayscale(1);
+        }
+        
+        /* 新增：食物營養資訊彈窗 */
+        .nutrition-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.7);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .nutrition-content {
+            background-color: white;
+            border: 6px solid #4db6ac;
+            border-radius: 25px;
+            padding: 30px;
+            max-width: 500px;
+            max-height: 80vh;
+            overflow-y: auto;
+            box-shadow: 0 10px 0 #009688;
+            animation: popIn 0.5s ease-out;
+            position: relative;
+        }
+        
+        .nutrition-close {
+            position: absolute;
+            top: 15px;
+            right: 20px;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #999;
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: #f0f0f0;
+            transition: all 0.3s;
+            z-index: 2001;
+        }
+        
+        .nutrition-close:hover {
+            color: #333;
+            background-color: #e0e0e0;
+        }
+        
+        .nutrition-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #e0e0e0;
+        }
+        
+        .nutrition-emoji {
+            font-size: 3rem;
+            margin-right: 15px;
+        }
+        
+        .nutrition-name {
+            font-size: 1.8rem;
+            color: #333;
+            font-weight: bold;
+        }
+        
+        .nutrition-category {
+            font-size: 1.2rem;
+            color: #666;
+            margin-top: 5px;
+        }
+        
+        .nutrition-section {
+            margin-bottom: 20px;
+            padding: 15px;
+            border-radius: 10px;
+        }
+        
+        .nutrition-section-title {
+            font-size: 1.4rem;
+            color: #ff6600;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .nutrition-section-title i {
+            margin-right: 10px;
+        }
+        
+        .nutrition-section-content {
+            font-size: 1.1rem;
+            color: #555;
+            line-height: 1.6;
+        }
+        
+        .superpower-section {
+            background-color: #e8f5e9;
+            border-left: 4px solid #4caf50;
+        }
+        
+        .info-section {
+            background-color: #e1f5fe;
+            border-left: 4px solid #2196f3;
+        }
+        
+        .tips-section {
+            background-color: #fff3e0;
+            border-left: 4px solid #ff9800;
+        }
+        
+        .nutrition-list {
+            list-style-type: none;
+            padding-left: 0;
+        }
+        
+        .nutrition-list li {
+            margin-bottom: 8px;
+            padding-left: 20px;
+            position: relative;
+        }
+        
+        .nutrition-list li:before {
+            content: "•";
+            color: #4db6ac;
+            font-weight: bold;
+            position: absolute;
+            left: 0;
+        }
+        
+        /* 響應式設計 */
+        @media (max-width: 1200px) {
+            .game-container {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .left-panel, .center-panel, .right-panel {
+                max-width: 90%;
+                width: 90%;
+            }
+            
+            .food-library {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .plate-container {
+                width: 100%;
+                max-width: 400px;
+                height: 350px;
+            }
+            
+            .right-panel {
+                min-height: auto;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .food-library {
+                grid-template-columns: repeat(1, 1fr);
+            }
+            
+            h1 {
+                font-size: 2rem;
+            }
+            
+            h2 {
+                font-size: 1.5rem;
+            }
+            
+            .plate-container {
+                width: 100%;
+                max-width: 350px;
+                height: 300px;
+                padding: 30px;
+            }
+            
+            .modal-buttons {
+                flex-direction: column;
+            }
+            
+            .customer-avatar {
+                width: 120px;
+                height: 120px;
+                font-size: 3rem;
+            }
+            
+            .customer-name {
+                font-size: 1.6rem;
+            }
+            
+            .customer-need {
+                font-size: 1.2rem;
+            }
+            
+            .customer-detail {
+                font-size: 1.1rem;
+            }
+            
+            .header-buttons {
+                position: static;
+                justify-content: center;
+                margin-top: 10px;
+            }
+            
+            .food-categories {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .nutrition-content {
+                max-width: 90%;
+                padding: 20px;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .plate-container {
+                width: 100%;
+                max-width: 300px;
+                height: 250px;
+                padding: 20px;
+            }
+            
+            .food-items {
+                justify-content: space-around;
+            }
+            
+            .customer-avatar {
+                width: 100px;
+                height: 100px;
+                font-size: 2.5rem;
+            }
+            
+            .customer-name {
+                font-size: 1.4rem;
+            }
+            
+            .customer-need {
+                font-size: 1.1rem;
+            }
+            
+            .customer-detail {
+                font-size: 1rem;
+            }
+            
+            .nutrition-content {
+                max-width: 95%;
+                padding: 15px;
+            }
+            
+            .nutrition-header {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .nutrition-emoji {
+                margin-right: 0;
+                margin-bottom: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>我的均衡餐盤</h1>
+        <p>學習營養知識，幫助不同角色設計健康餐盤！</p>
+        <div class="header-buttons">
+            <button class="header-btn" id="start-game-btn">🏠 開始遊戲</button>
+            <button class="header-btn" id="food-pedia-btn">📚 食物小百科</button>
+            <button class="header-btn" id="achievement-btn">🏆 我的成就</button>
+        </div>
+    </header>
+    
+    <div class="container">
+        <section class="intro">
+            <h2>歡迎來到營養學習遊戲！</h2>
+            <p>你知道什麼是均衡飲食嗎？均衡飲食是指我們每天從不同食物類別中攝取適當份量的營養，包括穀物、蔬菜、水果和奶品、肉、魚、蛋及豆類。</p>
+            <p>在這個遊戲中，你將成為一名小小營養師，幫助不同的顧客設計適合他們的餐盤。每個顧客都有不同的需求和健康狀況，你需要根據他們的情況選擇合適的食物！</p>
+        </section>
+        
+        <!-- 顧客列表區域 -->
+        <div class="customer-list-container" id="customer-list-container">
+            <h2>顧客列表</h2>
+            <div class="customer-list" id="customer-list"><div class="customer-list-item">
+                    <div class="customer-list-avatar">👦</div>
+                    <div class="customer-list-info">
+                        <div class="customer-list-name">運動小健將</div>
+                        <div class="customer-list-stars">☆☆☆</div>
+                    </div>
+                </div><div class="customer-list-item">
+                    <div class="customer-list-avatar">👧</div>
+                    <div class="customer-list-info">
+                        <div class="customer-list-name">健康管理員</div>
+                        <div class="customer-list-stars">☆☆☆</div>
+                    </div>
+                </div><div class="customer-list-item">
+                    <div class="customer-list-avatar">👩</div>
+                    <div class="customer-list-info">
+                        <div class="customer-list-name">素食小達人</div>
+                        <div class="customer-list-stars">☆☆☆</div>
+                    </div>
+                </div><div class="customer-list-item">
+                    <div class="customer-list-avatar">🧑</div>
+                    <div class="customer-list-info">
+                        <div class="customer-list-name">骨骼守護者</div>
+                        <div class="customer-list-stars">☆☆☆</div>
+                    </div>
+                </div><div class="customer-list-item">
+                    <div class="customer-list-avatar">👸</div>
+                    <div class="customer-list-info">
+                        <div class="customer-list-name">挑食小公主</div>
+                        <div class="customer-list-stars">☆☆☆</div>
+                    </div>
+                </div><div class="customer-list-item">
+                    <div class="customer-list-avatar">🦸</div>
+                    <div class="customer-list-info">
+                        <div class="customer-list-name">過敏小鬥士</div>
+                        <div class="customer-list-stars">☆☆☆</div>
+                    </div>
+                </div><div class="customer-list-item">
+                    <div class="customer-list-avatar">💪</div>
+                    <div class="customer-list-info">
+                        <div class="customer-list-name">活力充電員</div>
+                        <div class="customer-list-stars">☆☆☆</div>
+                    </div>
+                </div><div class="customer-list-item">
+                    <div class="customer-list-avatar">🌱</div>
+                    <div class="customer-list-info">
+                        <div class="customer-list-name">環保小先鋒</div>
+                        <div class="customer-list-stars">☆☆☆</div>
+                    </div>
+                </div><div class="customer-list-item">
+                    <div class="customer-list-avatar">😫</div>
+                    <div class="customer-list-info">
+                        <div class="customer-list-name">便便小苦工</div>
+                        <div class="customer-list-stars">☆☆☆</div>
+                    </div>
+                </div><div class="customer-list-item">
+                    <div class="customer-list-avatar">👴</div>
+                    <div class="customer-list-info">
+                        <div class="customer-list-name">血糖管理員</div>
+                        <div class="customer-list-stars">☆☆☆</div>
+                    </div>
+                </div></div>
+        </div>
+        
+        <div class="game-container">
+            <!-- 左側面板 - 顧客 -->
+            <div class="left-panel">
+                <div class="customer-info">
+                    <div class="customer-avatar">🌱</div>
+                    <div class="customer-name">環保小先鋒——小雨</div>
+                    <div class="customer-need">我喜歡環保食物，請用本地當季食材設計餐盤！</div>
+                    <div class="customer-detail">建議：選擇本地蔬菜水果(各2份)，穀物類(1份)，奶品肉魚蛋豆類(1份)，避免加工食品，份量適中減少浪費。</div>
+                </div>
+            </div>
+            
+            <!-- 中央面板 - 餐盤 -->
+            <div class="center-panel">
+                <h2>我的餐盤</h2>
+                <div class="plate-container" id="plate" style="background-color: rgb(230, 247, 255);">
+                    <!-- 餐盤內容將通過JavaScript動態添加 -->
+                <div class="plate-item fruits" data-type="fruits" data-name="橙子" data-quality="undefined" data-category="undefined" data-allergen="undefined" draggable="true" style="transform: scale(1); transition: transform 0.3s;">🍊</div></div>
+                <div class="delete-tip">
+                    💡 提示：點擊餐盤上的食物可以移除它！
+                </div>
+            </div>
+            
+            <!-- 右側面板 - 反饋 -->
+            <div class="right-panel">
+                <div class="nutrition-analyzer">
+                    <div class="analyzer-title">營養分析儀</div>
+                    
+                    <div class="category-meter grains-meter">
+                        <div class="category-name">穀物類: </div>
+                        <div class="meter-bar">
+                            <div class="meter-dot"></div>
+                            <div class="meter-dot"></div>
+                            <div class="meter-dot"></div>
+                            <div class="meter-dot"></div>
+                            <div class="meter-dot"></div>
+                        </div>
+                    </div>
+                    
+                    <div class="category-meter vegetables-meter">
+                        <div class="category-name">蔬菜類: </div>
+                        <div class="meter-bar">
+                            <div class="meter-dot"></div>
+                            <div class="meter-dot"></div>
+                            <div class="meter-dot"></div>
+                            <div class="meter-dot"></div>
+                            <div class="meter-dot"></div>
+                        </div>
+                    </div>
+                    
+                    <div class="category-meter fruits-meter">
+                        <div class="category-name">水果類: </div>
+                        <div class="meter-bar">
+                            <div class="meter-dot active"></div>
+                            <div class="meter-dot"></div>
+                            <div class="meter-dot"></div>
+                            <div class="meter-dot"></div>
+                            <div class="meter-dot"></div>
+                        </div>
+                    </div>
+                    
+                    <div class="category-meter proteins-meter">
+                        <div class="category-name">奶肉魚蛋豆類: </div>
+                        <div class="meter-bar">
+                            <div class="meter-dot"></div>
+                            <div class="meter-dot"></div>
+                            <div class="meter-dot"></div>
+                            <div class="meter-dot"></div>
+                            <div class="meter-dot"></div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="feedback-box">
+                    <div class="feedback-text small" id="feedback-text">環保小先鋒需要更多穀物類食物提供能量！ 環保小先鋒需要更多蔬菜補充維生素和纖維！ 環保小先鋒需要水果補充維生素！ 環保小先鋒需要蛋白質幫助身體修復和生長！</div>
+                </div>
+                
+                <div class="action-buttons">
+                    <button class="btn btn-complete" id="complete-btn">完成</button>
+                    <button class="btn btn-reset" id="reset-btn">重置餐盤</button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- 食物庫區域 -->
+        <div class="food-library-container">
+            <h2>食物庫</h2>
+            <div class="food-library">
+                <div class="food-category grains">
+                    <div class="category-title">🌾 穀物類</div>
+                    <div class="food-items">
+                        <div class="food-item grains" draggable="true" data-type="grains" data-name="白飯" data-quality="low">
+                            <div class="food-emoji">🍚</div>
+                            <div class="food-name">白飯</div>
+                        </div>
+                        <div class="food-item grains" draggable="true" data-type="grains" data-name="麵條" data-quality="low">
+                            <div class="food-emoji">🍜</div>
+                            <div class="food-name">麵條</div>
+                        </div>
+                        <div class="food-item grains" draggable="true" data-type="grains" data-name="全麥麵包" data-quality="high">
+                            <div class="food-emoji">🍞</div>
+                            <div class="food-name">全麥麵包</div>
+                        </div>
+                        <div class="food-item grains" draggable="true" data-type="grains" data-name="糙米" data-quality="high">
+                            <div class="food-emoji">🌾</div>
+                            <div class="food-name">糙米</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="food-category vegetables">
+                    <div class="category-title">🥬 蔬菜類</div>
+                    <div class="food-items">
+                        <div class="food-item vegetables" draggable="true" data-type="vegetables" data-name="西蘭花">
+                            <div class="food-emoji">🥦</div>
+                            <div class="food-name">西蘭花</div>
+                        </div>
+                        <div class="food-item vegetables" draggable="true" data-type="vegetables" data-name="胡蘿蔔">
+                            <div class="food-emoji">🥕</div>
+                            <div class="food-name">胡蘿蔔</div>
+                        </div>
+                        <div class="food-item vegetables" draggable="true" data-type="vegetables" data-name="菠菜">
+                            <div class="food-emoji">🌿</div>
+                            <div class="food-name">菠菜</div>
+                        </div>
+                        <div class="food-item vegetables" draggable="true" data-type="vegetables" data-name="番茄">
+                            <div class="food-emoji">🍅</div>
+                            <div class="food-name">番茄</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="food-category fruits">
+                    <div class="category-title">🍎 水果類</div>
+                    <div class="food-items">
+                        <div class="food-item fruits" draggable="true" data-type="fruits" data-name="蘋果">
+                            <div class="food-emoji">🍎</div>
+                            <div class="food-name">蘋果</div>
+                        </div>
+                        <div class="food-item fruits" draggable="true" data-type="fruits" data-name="香蕉">
+                            <div class="food-emoji">🍌</div>
+                            <div class="food-name">香蕉</div>
+                        </div>
+                        <div class="food-item fruits" draggable="true" data-type="fruits" data-name="橙子" style="opacity: 1;">
+                            <div class="food-emoji">🍊</div>
+                            <div class="food-name">橙子</div>
+                        </div>
+                        <div class="food-item fruits" draggable="true" data-type="fruits" data-name="草莓">
+                            <div class="food-emoji">🍓</div>
+                            <div class="food-name">草莓</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="food-category proteins">
+                    <div class="category-title">🥛 奶品、肉、魚、蛋及豆類</div>
+                    <div class="food-items">
+                        <div class="food-item proteins" draggable="true" data-type="proteins" data-name="牛奶" data-category="animal">
+                            <div class="food-emoji">🥛</div>
+                            <div class="food-name">牛奶</div>
+                        </div>
+                        <div class="food-item proteins" draggable="true" data-type="proteins" data-name="雞肉" data-category="animal">
+                            <div class="food-emoji">🍗</div>
+                            <div class="food-name">雞肉</div>
+                        </div>
+                        <div class="food-item proteins" draggable="true" data-type="proteins" data-name="魚" data-category="animal" data-allergen="seafood">
+                            <div class="food-emoji">🐟</div>
+                            <div class="food-name">魚</div>
+                        </div>
+                        <div class="food-item proteins" draggable="true" data-type="proteins" data-name="雞蛋" data-category="animal">
+                            <div class="food-emoji">🥚</div>
+                            <div class="food-name">雞蛋</div>
+                        </div>
+                        <div class="food-item proteins" draggable="true" data-type="proteins" data-name="豆腐" data-category="plant">
+                            <div class="food-emoji">🧈</div>
+                            <div class="food-name">豆腐</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="food-library-tip">
+                💡 提示：點擊食物可以查看它們的營養資訊！
+            </div>
+        </div>
+    </div>
+    
+    <!-- 食物資訊卡 -->
+    <div class="food-info-card" id="food-info-card">
+        <div class="food-info-close" id="food-info-close">✕</div>
+        <div class="food-info-header">
+            <div class="food-info-emoji" id="food-info-emoji">🍎</div>
+            <div class="food-info-name" id="food-info-name">食物名稱</div>
+        </div>
+        <div class="food-info-description" id="food-info-description">食物描述將在這裡顯示。</div>
+    </div>
+    
+    <!-- 結果彈窗 -->
+    <div class="result-modal" id="result-modal">
+        <div class="modal-content">
+            <div class="modal-close" id="result-modal-close">✕</div>
+            <div class="result-title" id="result-title">評分結果</div>
+            <div class="stars" id="result-stars">
+                <span class="star">★</span>
+                <span class="star">★</span>
+                <span class="star">★</span>
+            </div>
+            <div class="result-message" id="result-message">完美餐盤！色香味俱全，營養滿分！小明吃了肯定充滿能量！</div>
+            <div class="improvement-tips" id="improvement-tips" style="display: none;">
+                <h3>改善建議：</h3>
+                <ul id="improvement-tips-list">
+                    <!-- 改善建議將通過JavaScript動態添加 -->
+                </ul>
+            </div>
+            <div class="modal-buttons">
+                <button class="btn btn-retry" id="retry-btn">重新設計</button>
+                <button class="btn btn-next" id="next-btn">下一局</button>
+                <button class="btn btn-customer-list" id="customer-list-btn">查看顧客列表</button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- 食物小百科頁面 -->
+    <div class="page-modal" id="food-pedia-modal">
+        <div class="page-content">
+            <div class="page-close" id="food-pedia-close">✕</div>
+            <div class="page-title">📚 食物小百科</div>
+            <p style="text-align: center; margin-bottom: 20px;">點擊食物查看它們的超能力！</p>
+            
+            <div class="food-categories">
+                <button class="food-category-btn active" data-category="all">全部食物</button>
+                <button class="food-category-btn" data-category="grains">🌾 能量小子</button>
+                <button class="food-category-btn" data-category="vegetables">🥬 彩虹超人</button>
+                <button class="food-category-btn" data-category="fruits">🍎 彩虹超人</button>
+                <button class="food-category-btn" data-category="proteins">🥛 強壯小子</button>
+            </div>
+            
+            <div class="food-pedia-items" id="food-pedia-items">
+                <!-- 食物小百科內容將通過JavaScript動態添加 -->
+            </div>
+        </div>
+    </div>
+    
+    <!-- 健康餐盤的秘密頁面 -->
+    <div class="page-modal" id="plate-secret-modal">
+        <div class="page-content">
+            <div class="page-close" id="plate-secret-close">✕</div>
+            <div class="page-title">📖 健康餐盤的秘密</div>
+            
+            <div class="plate-secret">
+                <div class="plate-image">
+                    <div class="plate-section plate-vegetables">🥬 彩虹超人<br>(蔬菜和水果)<br>50%</div>
+                    <div class="plate-section plate-grains">🌾 能量小子<br>(穀物)<br>25%</div>
+                    <div class="plate-section plate-proteins">🥛 強壯小子<br>(蛋白質)<br>25%</div>
+                </div>
+                
+                <div class="water-cup">
+                    <div class="water-emoji">💧</div>
+                    <div class="water-text">水是最好的超能力飲料！記得每天喝足夠的水哦！</div>
+                </div>
+            </div>
+            
+            <div style="margin-top: 20px;">
+                <h3 style="color: #ff6600; margin-bottom: 10px;">為什麼要「彩虹」？</h3>
+                <p>不同顏色的食物有不同的超能力：</p>
+                <ul style="padding-left: 20px; margin-top: 10px;">
+                    <li>紅色食物(🍅)管心臟健康</li>
+                    <li>綠色食物(🥦)管骨骼強壯</li>
+                    <li>黃色食物(🌽)管眼睛明亮</li>
+                    <li>紫色食物(🍆)管大腦聰明</li>
+                    <li>白色食物(🍚)管能量補充</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+    
+    <!-- 我的成就頁面 -->
+    <div class="page-modal" id="achievement-modal">
+        <div class="page-content">
+            <div class="page-close" id="achievement-close">✕</div>
+            <div class="page-title">🏆 我的成就室</div>
+            
+            <div class="achievement-section">
+                <div class="achievement-title">顧客感謝狀</div>
+                <div class="customer-list" id="achievement-customer-list"><div class="customer-list-item">
+                    <div class="customer-list-avatar">👦</div>
+                    <div class="customer-list-info">
+                        <div class="customer-list-name">運動小健將</div>
+                        <div class="customer-list-stars">☆☆☆</div>
+                    </div>
+                </div><div class="customer-list-item">
+                    <div class="customer-list-avatar">👧</div>
+                    <div class="customer-list-info">
+                        <div class="customer-list-name">健康管理員</div>
+                        <div class="customer-list-stars">☆☆☆</div>
+                    </div>
+                </div><div class="customer-list-item">
+                    <div class="customer-list-avatar">👩</div>
+                    <div class="customer-list-info">
+                        <div class="customer-list-name">素食小達人</div>
+                        <div class="customer-list-stars">☆☆☆</div>
+                    </div>
+                </div><div class="customer-list-item">
+                    <div class="customer-list-avatar">🧑</div>
+                    <div class="customer-list-info">
+                        <div class="customer-list-name">骨骼守護者</div>
+                        <div class="customer-list-stars">☆☆☆</div>
+                    </div>
+                </div><div class="customer-list-item">
+                    <div class="customer-list-avatar">👸</div>
+                    <div class="customer-list-info">
+                        <div class="customer-list-name">挑食小公主</div>
+                        <div class="customer-list-stars">☆☆☆</div>
+                    </div>
+                </div><div class="customer-list-item">
+                    <div class="customer-list-avatar">🦸</div>
+                    <div class="customer-list-info">
+                        <div class="customer-list-name">過敏小鬥士</div>
+                        <div class="customer-list-stars">☆☆☆</div>
+                    </div>
+                </div><div class="customer-list-item">
+                    <div class="customer-list-avatar">💪</div>
+                    <div class="customer-list-info">
+                        <div class="customer-list-name">活力充電員</div>
+                        <div class="customer-list-stars">☆☆☆</div>
+                    </div>
+                </div><div class="customer-list-item">
+                    <div class="customer-list-avatar">🌱</div>
+                    <div class="customer-list-info">
+                        <div class="customer-list-name">環保小先鋒</div>
+                        <div class="customer-list-stars">☆☆☆</div>
+                    </div>
+                </div><div class="customer-list-item">
+                    <div class="customer-list-avatar">😫</div>
+                    <div class="customer-list-info">
+                        <div class="customer-list-name">便便小苦工</div>
+                        <div class="customer-list-stars">☆☆☆</div>
+                    </div>
+                </div><div class="customer-list-item">
+                    <div class="customer-list-avatar">👴</div>
+                    <div class="customer-list-info">
+                        <div class="customer-list-name">血糖管理員</div>
+                        <div class="customer-list-stars">☆☆☆</div>
+                    </div>
+                </div></div>
+            </div>
+            
+            <div class="achievement-section">
+                <div class="achievement-title">徽章收集冊</div>
+                <div class="achievement-grid" id="achievement-badges"><div class="achievement-item locked">
+                    <div class="achievement-emoji">🌈</div>
+                    <div class="achievement-name">彩虹大師</div>
+                    <div class="achievement-desc">成功搭配出 5 種顏色的餐盤</div>
+                </div><div class="achievement-item locked">
+                    <div class="achievement-emoji">🌱</div>
+                    <div class="achievement-name">素食幫手</div>
+                    <div class="achievement-desc">成功幫助小文（素食者）完成餐盤</div>
+                </div><div class="achievement-item locked">
+                    <div class="achievement-emoji">🧑‍⚕️</div>
+                    <div class="achievement-name">控糖專家</div>
+                    <div class="achievement-desc">成功幫助爺爺（糖尿病）搭配低GI餐盤</div>
+                </div><div class="achievement-item locked">
+                    <div class="achievement-emoji">⚽</div>
+                    <div class="achievement-name">運動健將</div>
+                    <div class="achievement-desc">成功幫助小明（運動員）補充能量</div>
+                </div><div class="achievement-item locked">
+                    <div class="achievement-emoji">🦴</div>
+                    <div class="achievement-name">鈣質英雄</div>
+                    <div class="achievement-desc">成功幫助小華（需要補鈣）完成餐盤</div>
+                </div><div class="achievement-item locked">
+                    <div class="achievement-emoji">🌾</div>
+                    <div class="achievement-name">纖維大師</div>
+                    <div class="achievement-desc">成功幫助小安（便秘）完成高纖維餐盤</div>
+                </div></div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- 新增：食物營養資訊彈窗 -->
+    <div class="nutrition-modal" id="nutrition-modal">
+        <div class="nutrition-content">
+            <div class="nutrition-close" id="nutrition-close">✕</div>
+            <div class="nutrition-header">
+                <div class="nutrition-emoji" id="nutrition-emoji">🍎</div>
+                <div>
+                    <div class="nutrition-name" id="nutrition-name">食物名稱</div>
+                    <div class="nutrition-category" id="nutrition-category">食物類別</div>
+                </div>
+            </div>
+            
+            <div class="nutrition-section superpower-section">
+                <div class="nutrition-section-title">🦸 超能力</div>
+                <div class="nutrition-section-content" id="nutrition-superpower">
+                    食物的超能力描述將在這裡顯示。
+                </div>
+            </div>
+            
+            <div class="nutrition-section info-section">
+                <div class="nutrition-section-title">📊 營養資訊</div>
+                <div class="nutrition-section-content">
+                    <ul class="nutrition-list" id="nutrition-info">
+                        <!-- 營養資訊將通過JavaScript動態添加 -->
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="nutrition-section tips-section">
+                <div class="nutrition-section-title">💡 小貼士</div>
+                <div class="nutrition-section-content" id="nutrition-tips">
+                    食物的小貼士將在這裡顯示。
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        // 食物資訊數據
+        const foodInfo = {
+            '白飯': '白飯：提供碳水化合物，是身體主要的能量來源。',
+            '麵條': '麵條：富含碳水化合物，能快速補充能量。',
+            '全麥麵包': '全麥麵包：富含膳食纖維，有助於消化和維持血糖穩定。',
+            '糙米': '糙米：富含纖維和維生素B群，升糖指數較低，適合糖尿病患者。',
+            '西蘭花': '西蘭花：富含維生素C和纖維，有助於增強免疫力。',
+            '胡蘿蔔': '胡蘿蔔：富含β-胡蘿蔔素，有助於保護視力。',
+            '菠菜': '菠菜：富含鐵質和維生素K，有助於血液健康和骨骼強壯。',
+            '番茄': '番茄：富含茄紅素，有助於抗氧化和保護心血管。',
+            '蘋果': '蘋果：富含果膠和維生素C，有助於消化和增強免疫力。',
+            '香蕉': '香蕉：富含鉀和維生素B6，有助於維持神經系統健康。',
+            '橙子': '橙子：富含維生素C，有助於增強免疫力和促進鐵吸收。',
+            '草莓': '草莓：富含維生素C和抗氧化物質，有助於保護細胞。',
+            '牛奶': '牛奶：富含鈣質和維生素D，有助於骨骼健康。',
+            '雞肉': '雞肉：富含蛋白質，有助於肌肉修復和生長。',
+            '魚': '魚：富含Omega-3脂肪酸，有助於大腦和心臟健康。',
+            '雞蛋': '雞蛋：富含優質蛋白質和多種維生素，是營養豐富的食物。',
+            '豆腐': '豆腐：富含植物性蛋白質和鈣質，是素食者的良好蛋白來源。'
+        };
+
+        // 食物超能力數據
+        const foodSuperpowers = {
+            '白飯': '我是白飯！我的超能力是提供「滿滿的能量」，讓你跑得更快、跳得更高！',
+            '麵條': '我是麵條！我的超能力是快速補充能量，讓你充滿活力！',
+            '全麥麵包': '我是全麥麵包！我的超能力是幫助消化和維持血糖穩定，讓你精力充沛一整天！',
+            '糙米': '我是糙米！我的超能力是提供持久能量，不會讓你血糖快速上升！',
+            '西蘭花': '我是西蘭花！我的超能力是增強免疫力，幫你抵抗病菌！',
+            '胡蘿蔔': '我是胡蘿蔔！我的超能力是幫你在黑暗中看清楚，像貓頭鷹一樣！',
+            '菠菜': '我是菠菜！我的超能力是讓你骨骼強壯，像大力水手一樣！',
+            '番茄': '我是番茄！我的超能力是保護你的心臟，讓你活力滿滿！',
+            '蘋果': '我是蘋果！我的超能力是幫助消化，讓你腸道健康！',
+            '香蕉': '我是香蕉！我的超能力是維持神經系統健康，讓你心情愉快！',
+            '橙子': '我是橙子！我的超能力是增強免疫力，幫你抵抗感冒！',
+            '草莓': '我是草莓！我的超能力是保護你的細胞，讓你皮膚水嫩！',
+            '牛奶': '我是牛奶！我的超能力是讓你骨骼強壯，長得更高！',
+            '雞肉': '我是雞肉！我的超能力是幫助肌肉修復和生長，讓你更強壯！',
+            '魚': '我是魚！我的超能力是讓你的大腦更聰明，心臟更健康！',
+            '雞蛋': '我是雞蛋！我的超能力是提供優質蛋白質，讓你全面發展！',
+            '豆腐': '我是豆腐！我的超能力是提供植物性蛋白質，適合素食者！'
+        };
+
+        // 新增：食物營養資訊數據
+        const foodNutritionInfo = {
+            '白飯': {
+                superpower: '我是白飯！我的超能力是提供「滿滿的能量」，讓你跑得更快、跳得更高！',
+                nutrition: [
+                    '主要營養：碳水化合物',
+                    '能量來源：提供身體活動所需能量',
+                    '特點：易消化吸收'
+                ],
+                tips: '白飯最好搭配蔬菜和蛋白質食物一起食用，營養更均衡。'
+            },
+            '麵條': {
+                superpower: '我是麵條！我的超能力是快速補充能量，讓你充滿活力！',
+                nutrition: [
+                    '主要營養：碳水化合物',
+                    '能量來源：快速提供能量',
+                    '特點：適合運動後補充'
+                ],
+                tips: '選擇全麥麵條更有營養，搭配蔬菜和蛋白質更健康。'
+            },
+            '全麥麵包': {
+                superpower: '我是全麥麵包！我的超能力是幫助消化和維持血糖穩定，讓你精力充沛一整天！',
+                nutrition: [
+                    '主要營養：膳食纖維、維生素B群',
+                    '健康益處：促進腸道健康',
+                    '特點：升糖指數較低'
+                ],
+                tips: '全麥麵包比白麵包更有營養，適合早餐食用。'
+            },
+            '糙米': {
+                superpower: '我是糙米！我的超能力是提供持久能量，不會讓你血糖快速上升！',
+                nutrition: [
+                    '主要營養：纖維、維生素B群、礦物質',
+                    '健康益處：幫助控制血糖',
+                    '特點：營養價值高於白米'
+                ],
+                tips: '糙米需要較長時間烹煮，但營養價值更高。'
+            },
+            '西蘭花': {
+                superpower: '我是西蘭花！我的超能力是增強免疫力，幫你抵抗病菌！',
+                nutrition: [
+                    '主要營養：維生素C、維生素K、葉酸',
+                    '健康益處：增強免疫力、促進骨骼健康',
+                    '特點：低熱量高營養'
+                ],
+                tips: '西蘭花不宜過度烹煮，以保留營養成分。'
+            },
+            '胡蘿蔔': {
+                superpower: '我是胡蘿蔔！我的超能力是幫你在黑暗中看清楚，像貓頭鷹一樣！',
+                nutrition: [
+                    '主要營養：β-胡蘿蔔素、維生素A',
+                    '健康益處：保護視力、皮膚健康',
+                    '特點：抗氧化能力強'
+                ],
+                tips: '胡蘿蔔與油脂一起烹調更有助於營養吸收。'
+            },
+            '菠菜': {
+                superpower: '我是菠菜！我的超能力是讓你骨骼強壯，像大力水手一樣！',
+                nutrition: [
+                    '主要營養：鐵質、維生素K、鈣質',
+                    '健康益處：促進血液健康、骨骼強壯',
+                    '特點：富含多種礦物質'
+                ],
+                tips: '菠菜含有草酸，烹調前最好先焯水。'
+            },
+            '番茄': {
+                superpower: '我是番茄！我的超能力是保護你的心臟，讓你活力滿滿！',
+                nutrition: [
+                    '主要營養：茄紅素、維生素C',
+                    '健康益處：抗氧化、保護心血管',
+                    '特點：煮熟後營養更易吸收'
+                ],
+                tips: '番茄煮熟後茄紅素更容易被人體吸收。'
+            },
+            '蘋果': {
+                superpower: '我是蘋果！我的超能力是幫助消化，讓你腸道健康！',
+                nutrition: [
+                    '主要營養：果膠、維生素C',
+                    '健康益處：促進消化、增強免疫力',
+                    '特點：富含膳食纖維'
+                ],
+                tips: '蘋果皮含有豐富營養，洗淨後連皮吃更好。'
+            },
+            '香蕉': {
+                superpower: '我是香蕉！我的超能力是維持神經系統健康，讓你心情愉快！',
+                nutrition: [
+                    '主要營養：鉀、維生素B6',
+                    '健康益處：維持神經系統功能',
+                    '特點：易消化，適合運動後補充'
+                ],
+                tips: '香蕉是運動前後補充能量的好選擇。'
+            },
+            '橙子': {
+                superpower: '我是橙子！我的超能力是增強免疫力，幫你抵抗感冒！',
+                nutrition: [
+                    '主要營養：維生素C、葉酸',
+                    '健康益處：增強免疫力、促進鐵吸收',
+                    '特點：富含抗氧化物質'
+                ],
+                tips: '新鮮橙子比橙汁更有營養價值。'
+            },
+            '草莓': {
+                superpower: '我是草莓！我的超能力是保護你的細胞，讓你皮膚水嫩！',
+                nutrition: [
+                    '主要營養：維生素C、抗氧化物質',
+                    '健康益處：保護細胞、促進皮膚健康',
+                    '特點：低熱量高營養'
+                ],
+                tips: '草莓洗淨後盡快食用，避免營養流失。'
+            },
+            '牛奶': {
+                superpower: '我是牛奶！我的超能力是讓你骨骼強壯，長得更高！',
+                nutrition: [
+                    '主要營養：鈣質、維生素D、蛋白質',
+                    '健康益處：促進骨骼健康、肌肉生長',
+                    '特點：營養豐富易吸收'
+                ],
+                tips: '每天一杯牛奶，幫助骨骼健康發育。'
+            },
+            '雞肉': {
+                superpower: '我是雞肉！我的超能力是幫助肌肉修復和生長，讓你更強壯！',
+                nutrition: [
+                    '主要營養：蛋白質、維生素B群',
+                    '健康益處：促進肌肉修復和生長',
+                    '特點：低脂肪高蛋白'
+                ],
+                tips: '選擇雞胸肉脂肪含量較低，更健康。'
+            },
+            '魚': {
+                superpower: '我是魚！我的超能力是讓你的大腦更聰明，心臟更健康！',
+                nutrition: [
+                    '主要營養：Omega-3脂肪酸、蛋白質',
+                    '健康益處：促進大腦發育、保護心臟',
+                    '特點：富含優質蛋白質'
+                ],
+                tips: '每週吃2-3次魚，對大腦和心臟健康有益。'
+            },
+            '雞蛋': {
+                superpower: '我是雞蛋！我的超能力是提供優質蛋白質，讓你全面發展！',
+                nutrition: [
+                    '主要營養：蛋白質、維生素D、卵磷脂',
+                    '健康益處：提供全面營養',
+                    '特點：營養價值高'
+                ],
+                tips: '雞蛋是優質蛋白質來源，每天吃1-2個有益健康。'
+            },
+            '豆腐': {
+                superpower: '我是豆腐！我的超能力是提供植物性蛋白質，適合素食者！',
+                nutrition: [
+                    '主要營養：植物性蛋白質、鈣質',
+                    '健康益處：提供優質植物蛋白',
+                    '特點：低熱量高蛋白'
+                ],
+                tips: '豆腐是素食者的良好蛋白質來源。'
+            }
+        };
+
+        // 食物類別對應中文名稱
+        const foodCategoryNames = {
+            'grains': '穀物類',
+            'vegetables': '蔬菜類',
+            'fruits': '水果類',
+            'proteins': '蛋白質類'
+        };
+
+        // 成就徽章數據
+        const achievementBadges = [
+            {
+                id: 'rainbow-master',
+                name: '彩虹大師',
+                emoji: '🌈',
+                description: '成功搭配出 5 種顏色的餐盤',
+                unlocked: false
+            },
+            {
+                id: 'vegetarian-helper',
+                name: '素食幫手',
+                emoji: '🌱',
+                description: '成功幫助小文（素食者）完成餐盤',
+                unlocked: false
+            },
+            {
+                id: 'sugar-expert',
+                name: '控糖專家',
+                emoji: '🧑‍⚕️',
+                description: '成功幫助爺爺（糖尿病）搭配低GI餐盤',
+                unlocked: false
+            },
+            {
+                id: 'sports-champion',
+                name: '運動健將',
+                emoji: '⚽',
+                description: '成功幫助小明（運動員）補充能量',
+                unlocked: false
+            },
+            {
+                id: 'calcium-hero',
+                name: '鈣質英雄',
+                emoji: '🦴',
+                description: '成功幫助小華（需要補鈣）完成餐盤',
+                unlocked: false
+            },
+            {
+                id: 'fiber-master',
+                name: '纖維大師',
+                emoji: '🌾',
+                description: '成功幫助小安（便秘）完成高纖維餐盤',
+                unlocked: false
+            }
+        ];
+
+        // 顧客數據
+        const customers = [
+            {
+                id: 1,
+                name: "運動小健將——小明",
+                avatar: "👦",
+                need: "我今天下午要踢足球，需要多吃一點能提供能量的食物哦！",
+                description: "每天踢足球1小時，流汗多，需要補充能量和蛋白質",
+                detail: "建議：需要較多穀物類(2-3份)提供能量，奶品肉魚蛋豆類(1-2份)幫助肌肉修復，蔬菜水果(各1-2份)補充維生素。",
+                // 專屬評分標準
+                scoring: {
+                    grains: { min: 2, max: 3, ideal: 2 },
+                    vegetables: { min: 1, max: 2, ideal: 2 },
+                    fruits: { min: 1, max: 2, ideal: 1 },
+                    proteins: { min: 1, max: 2, ideal: 2 }
+                },
+                // 特殊需求
+                special: {
+                    highEnergy: true
+                }
+            },
+            {
+                id: 2,
+                name: "健康管理員——小美",
+                avatar: "👧",
+                need: "我需要控制體重，請幫我設計低熱量但飽足感強的餐盤！",
+                description: "體重過重，醫生建議控制飲食，需要飽足感但熱量低的食物",
+                detail: "建議：多選蔬菜類(2-3份)增加飽足感，奶品肉魚蛋豆類(1份)維持肌肉，穀物類選全麥(1份)，水果代替甜點(1份)。",
+                scoring: {
+                    grains: { min: 1, max: 1, ideal: 1, quality: "high" },
+                    vegetables: { min: 2, max: 3, ideal: 3 },
+                    fruits: { min: 1, max: 1, ideal: 1 },
+                    proteins: { min: 1, max: 1, ideal: 1 }
+                },
+                special: {
+                    weightControl: true
+                }
+            },
+            {
+                id: 3,
+                name: "素食小達人——小文",
+                avatar: "👩",
+                need: "我吃蛋奶素，請幫我設計不含肉類但營養均衡的餐盤！",
+                description: "全家吃蛋奶素（不吃肉，可吃蛋奶），擔心蛋白質不足",
+                detail: "建議：蛋白質從豆腐、雞蛋和牛奶獲取(1-2份)，穀物類(1-2份)，多樣蔬菜(2-3份)，水果(1份)補充維生素。",
+                scoring: {
+                    grains: { min: 1, max: 2, ideal: 2 },
+                    vegetables: { min: 2, max: 3, ideal: 3 },
+                    fruits: { min: 1, max: 1, ideal: 1 },
+                    proteins: { min: 1, max: 2, ideal: 2 }
+                },
+                special: {
+                    vegetarian: true,
+                    allowedProteins: ["plant", "egg", "milk"]
+                }
+            },
+            {
+                id: 4,
+                name: "骨骼守護者——小華",
+                avatar: "🧑",
+                need: "我正在長高，需要補充鈣質，但我不愛喝牛奶！",
+                description: "身高增長快，常抽筋，醫生強調需補鈣和維生素D",
+                detail: "建議：選擇高鈣食物如豆腐、深綠色蔬菜(2-3份)，穀物類(1-2份)，奶品肉魚蛋豆類(1份)，可加少量芝士或乳酪。",
+                scoring: {
+                    grains: { min: 1, max: 2, ideal: 1 },
+                    vegetables: { min: 2, max: 3, ideal: 3 },
+                    fruits: { min: 1, max: 1, ideal: 1 },
+                    proteins: { min: 1, max: 1, ideal: 1, calciumRich: true }
+                },
+                special: {
+                    calciumRich: true
+                }
+            },
+            {
+                id: 5,
+                name: "挑食小公主——小莉",
+                avatar: "👸",
+                need: "我不喜歡吃蔬菜，請幫我設計好吃的餐盤！",
+                description: "只吃白飯、肉類，拒絕蔬菜，容易便秘，免疫力較弱",
+                detail: "建議：嘗試將蔬菜融入其他食物，如番茄炒蛋、蔬菜粥，至少1份蔬菜，水果(1-2份)補充纖維，穀物類(1份)，奶品肉魚蛋豆類(1份)。",
+                scoring: {
+                    grains: { min: 1, max: 1, ideal: 1 },
+                    vegetables: { min: 1, max: 2, ideal: 2 },
+                    fruits: { min: 1, max: 2, ideal: 2 },
+                    proteins: { min: 1, max: 1, ideal: 1 }
+                },
+                special: {
+                    pickyEater: true
+                }
+            },
+            {
+                id: 6,
+                name: "過敏小鬥士——大勇",
+                avatar: "🦸",
+                need: "我對海鮮和花生過敏，請幫我設計安全的餐盤！",
+                description: "對海鮮、花生過敏，需要避免特定食物",
+                detail: "建議：選擇安全的蛋白質如雞肉、雞蛋、牛奶(1份)，穀物類(1-2份)，蔬菜(2份)，水果(1份)，避免所有海鮮和含花生成分。",
+                scoring: {
+                    grains: { min: 1, max: 2, ideal: 2 },
+                    vegetables: { min: 2, max: 2, ideal: 2 },
+                    fruits: { min: 1, max: 1, ideal: 1 },
+                    proteins: { min: 1, max: 1, ideal: 1 }
+                },
+                special: {
+                    allergies: ["seafood"]
+                }
+            },
+            {
+                id: 7,
+                name: "活力充電員——小強",
+                avatar: "💪",
+                need: "我常常覺得累，請幫我設計能補充能量的餐盤！",
+                description: "常感覺疲累，注意力不集中，早餐常不吃",
+                detail: "建議：富含鐵質食物如紅肉、菠菜(1-2份)，全穀類(1-2份)提供穩定能量，奶品肉魚蛋豆類(1份)，水果蔬菜(各1份)補充維生素。",
+                scoring: {
+                    grains: { min: 1, max: 2, ideal: 2, quality: "high" },
+                    vegetables: { min: 1, max: 2, ideal: 2, ironRich: true },
+                    fruits: { min: 1, max: 1, ideal: 1 },
+                    proteins: { min: 1, max: 1, ideal: 1, ironRich: true }
+                },
+                special: {
+                    ironRich: true
+                }
+            },
+            {
+                id: 8,
+                name: "環保小先鋒——小雨",
+                avatar: "🌱",
+                need: "我喜歡環保食物，請用本地當季食材設計餐盤！",
+                description: "注重環保，減少食物浪費，喜歡本地當季食材",
+                detail: "建議：選擇本地蔬菜水果(各2份)，穀物類(1份)，奶品肉魚蛋豆類(1份)，避免加工食品，份量適中減少浪費。",
+                scoring: {
+                    grains: { min: 1, max: 1, ideal: 1 },
+                    vegetables: { min: 2, max: 2, ideal: 2 },
+                    fruits: { min: 2, max: 2, ideal: 2 },
+                    proteins: { min: 1, max: 1, ideal: 1 }
+                },
+                special: {
+                    ecoFriendly: true
+                }
+            },
+            {
+                id: 9,
+                name: "便便小苦工——小安",
+                avatar: "😫",
+                need: "我經常便秘，請幫我設計高纖維的餐盤！",
+                description: "經常便秘，上廁所很辛苦，不愛喝水，蔬菜也只吃兩三口",
+                detail: "建議：高纖維食物如全麥麵包、蔬菜(3份)、水果(2份)，穀物類(1份)，奶品肉魚蛋豆類(1份)，記得搭配足夠水分。",
+                scoring: {
+                    grains: { min: 1, max: 1, ideal: 1, quality: "high" },
+                    vegetables: { min: 3, max: 3, ideal: 3 },
+                    fruits: { min: 2, max: 2, ideal: 2 },
+                    proteins: { min: 1, max: 1, ideal: 1 }
+                },
+                special: {
+                    highFiber: true
+                }
+            },
+            {
+                id: 10,
+                name: "血糖管理員——爺爺",
+                avatar: "👴",
+                need: "我有糖尿病，需要控制糖分和澱粉！",
+                description: "有糖尿病，需要控制糖分和澱粉，肚子容易餓",
+                detail: "建議：選擇低升糖指數食物如糙米、全麥(1份)，大量蔬菜(3份)，奶品肉魚蛋豆類(1份)，低糖水果如草莓、藍莓(1份)，控制整體份量。",
+                scoring: {
+                    grains: { min: 1, max: 1, ideal: 1, quality: "high" },
+                    vegetables: { min: 3, max: 3, ideal: 3 },
+                    fruits: { min: 1, max: 1, ideal: 1, lowSugar: true },
+                    proteins: { min: 1, max: 1, ideal: 1 }
+                },
+                special: {
+                    diabetes: true
+                }
+            }
+        ];
+
+        // 遊戲狀態
+        let currentCustomer = null;
+        let plateItems = [];
+        let foodCounts = {
+            grains: 0,
+            vegetables: 0,
+            fruits: 0,
+            proteins: 0
+        };
+        let foodColors = {
+            vegetables: new Set(),
+            fruits: new Set()
+        };
+        let currentScore = 0;
+        let forbiddenFoods = [];
+        let customerScores = {}; // 儲存每位顧客的最高分數
+        let achievements = {}; // 儲存成就狀態
+
+        // DOM 元素
+        const plateElement = document.getElementById('plate');
+        const feedbackElement = document.getElementById('feedback-text');
+        const completeButton = document.getElementById('complete-btn');
+        const resetButton = document.getElementById('reset-btn');
+        const resultModal = document.getElementById('result-modal');
+        const resultTitle = document.getElementById('result-title');
+        const resultStars = document.getElementById('result-stars');
+        const resultMessage = document.getElementById('result-message');
+        const improvementTips = document.getElementById('improvement-tips');
+        const improvementTipsList = document.getElementById('improvement-tips-list');
+        const retryButton = document.getElementById('retry-btn');
+        const nextButton = document.getElementById('next-btn');
+        const customerListBtn = document.getElementById('customer-list-btn');
+        const resultModalClose = document.getElementById('result-modal-close');
+        const foodInfoCard = document.getElementById('food-info-card');
+        const foodInfoClose = document.getElementById('food-info-close');
+        const foodInfoEmoji = document.getElementById('food-info-emoji');
+        const foodInfoName = document.getElementById('food-info-name');
+        const foodInfoDescription = document.getElementById('food-info-description');
+        const customerListContainer = document.getElementById('customer-list-container');
+        const customerList = document.getElementById('customer-list');
+        
+        // 新頁面元素
+        const startGameBtn = document.getElementById('start-game-btn');
+        const foodPediaBtn = document.getElementById('food-pedia-btn');
+        const achievementBtn = document.getElementById('achievement-btn');
+        const foodPediaModal = document.getElementById('food-pedia-modal');
+        const foodPediaClose = document.getElementById('food-pedia-close');
+        const foodPediaItems = document.getElementById('food-pedia-items');
+        const plateSecretModal = document.getElementById('plate-secret-modal');
+        const plateSecretClose = document.getElementById('plate-secret-close');
+        const achievementModal = document.getElementById('achievement-modal');
+        const achievementClose = document.getElementById('achievement-close');
+        const achievementCustomerList = document.getElementById('achievement-customer-list');
+        const achievementBadgesElement = document.getElementById('achievement-badges');
+        
+        // 新增：食物營養資訊彈窗元素
+        const nutritionModal = document.getElementById('nutrition-modal');
+        const nutritionClose = document.getElementById('nutrition-close');
+        const nutritionEmoji = document.getElementById('nutrition-emoji');
+        const nutritionName = document.getElementById('nutrition-name');
+        const nutritionCategory = document.getElementById('nutrition-category');
+        const nutritionSuperpower = document.getElementById('nutrition-superpower');
+        const nutritionInfo = document.getElementById('nutrition-info');
+        const nutritionTips = document.getElementById('nutrition-tips');
+
+        // 音效元素
+        const dropSound = new Audio('data:audio/wav;base64,UklGRigAAABXQVZFZm10IBAAAAABAAEARKwAAIhYAQACABAAZGF0YQQAAAAAAA==');
+        const successSound = new Audio('data:audio/wav;base64,UklGRigAAABXQVZFZm10IBAAAAABAAEARKwAAIhYAQACABAAZGF0YQQAAAAAAA==');
+        const errorSound = new Audio('data:audio/wav;base64,UklGRigAAABXQVZFZm10IBAAAAABAAEARKwAAIhYAQACABAAZGF0YQQAAAAAAA==');
+        
+        // 設置音效
+        function setupAudio() {
+            // 簡單的音效生成
+            dropSound.volume = 0.3;
+            successSound.volume = 0.5;
+            errorSound.volume = 0.5;
+        }
+
+        // 初始化遊戲
+        function initGame() {
+            // 設置音效
+            setupAudio();
+            
+            // 從本地存儲加載顧客分數和成就
+            loadCustomerScores();
+            loadAchievements();
+            
+            // 更新顧客列表
+            updateCustomerList();
+            
+            // 更新成就頁面
+            updateAchievementPage();
+            
+            // 隨機選擇顧客
+            selectRandomCustomer();
+            
+            // 設置拖放功能
+            setupDragAndDrop();
+            
+            // 添加事件監聽器
+            completeButton.addEventListener('click', completeMeal);
+            resetButton.addEventListener('click', resetPlate);
+            retryButton.addEventListener('click', retryMeal);
+            nextButton.addEventListener('click', nextRound);
+            customerListBtn.addEventListener('click', showCustomerList);
+            foodInfoClose.addEventListener('click', closeFoodInfo);
+            resultModalClose.addEventListener('click', () => resultModal.style.display = 'none');
+            
+            // 新頁面事件監聽器
+            startGameBtn.addEventListener('click', showGame);
+            foodPediaBtn.addEventListener('click', showFoodPedia);
+            achievementBtn.addEventListener('click', showAchievement);
+            foodPediaClose.addEventListener('click', () => foodPediaModal.style.display = 'none');
+            plateSecretClose.addEventListener('click', () => plateSecretModal.style.display = 'none');
+            achievementClose.addEventListener('click', () => achievementModal.style.display = 'none');
+            
+            // 食物小百科分類按鈕
+            document.querySelectorAll('.food-category-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    document.querySelectorAll('.food-category-btn').forEach(b => b.classList.remove('active'));
+                    this.classList.add('active');
+                    updateFoodPedia(this.dataset.category);
+                });
+            });
+            
+            // 新增：食物營養資訊彈窗關閉按鈕
+            nutritionClose.addEventListener('click', closeNutritionModal);
+            
+            // 更新反饋
+            updateFeedback();
+        }
+
+        // 從本地存儲加載顧客分數
+        function loadCustomerScores() {
+            const savedScores = localStorage.getItem('customerScores');
+            if (savedScores) {
+                customerScores = JSON.parse(savedScores);
+            } else {
+                // 初始化所有顧客分數為0
+                customers.forEach(customer => {
+                    customerScores[customer.id] = 0;
+                });
+            }
+        }
+
+        // 保存顧客分數到本地存儲
+        function saveCustomerScores() {
+            localStorage.setItem('customerScores', JSON.stringify(customerScores));
+        }
+
+        // 從本地存儲加載成就
+        function loadAchievements() {
+            const savedAchievements = localStorage.getItem('achievements');
+            if (savedAchievements) {
+                achievements = JSON.parse(savedAchievements);
+            } else {
+                // 初始化所有成就為未解鎖
+                achievementBadges.forEach(badge => {
+                    achievements[badge.id] = false;
+                });
+            }
+        }
+
+        // 保存成就到本地存儲
+        function saveAchievements() {
+            localStorage.setItem('achievements', JSON.stringify(achievements));
+        }
+
+        // 更新顧客列表
+        function updateCustomerList() {
+            customerList.innerHTML = '';
+            
+            customers.forEach(customer => {
+                const score = customerScores[customer.id] || 0;
+                const listItem = document.createElement('div');
+                listItem.className = 'customer-list-item';
+                
+                let stars = '';
+                for (let i = 0; i < 3; i++) {
+                    if (i < score) {
+                        stars += '★';
+                    } else {
+                        stars += '☆';
+                    }
+                }
+                
+                listItem.innerHTML = `
+                    <div class="customer-list-avatar">${customer.avatar}</div>
+                    <div class="customer-list-info">
+                        <div class="customer-list-name">${customer.name.split('——')[0]}</div>
+                        <div class="customer-list-stars">${stars}</div>
+                    </div>
+                `;
+                
+                listItem.addEventListener('click', () => {
+                    // 點擊顧客列表項目可以選擇該顧客
+                    currentCustomer = customer;
+                    updateCustomerInfo();
+                    resetPlate();
+                    customerListContainer.style.display = 'none';
+                });
+                
+                customerList.appendChild(listItem);
+            });
+        }
+
+        // 更新食物小百科
+        function updateFoodPedia(category) {
+            foodPediaItems.innerHTML = '';
+            
+            const foodItems = document.querySelectorAll('.food-item');
+            foodItems.forEach(item => {
+                if (category === 'all' || item.dataset.type === category) {
+                    const foodName = item.dataset.name;
+                    const foodEmoji = item.querySelector('.food-emoji').textContent;
+                    const foodType = item.dataset.type;
+                    
+                    const pediaItem = document.createElement('div');
+                    pediaItem.className = 'food-pedia-item';
+                    pediaItem.innerHTML = `
+                        <div class="food-pedia-emoji">${foodEmoji}</div>
+                        <div class="food-pedia-name">${foodName}</div>
+                    `;
+                    
+                    pediaItem.addEventListener('click', () => {
+                        showNutritionInfo(foodName, foodEmoji, foodType);
+                    });
+                    
+                    foodPediaItems.appendChild(pediaItem);
+                }
+            });
+        }
+
+        // 新增：顯示食物營養資訊彈窗
+        function showNutritionInfo(foodName, foodEmoji, foodType) {
+            // 設置食物基本資訊
+            nutritionEmoji.textContent = foodEmoji;
+            nutritionName.textContent = foodName;
+            nutritionCategory.textContent = foodCategoryNames[foodType] || '食物';
+            
+            // 設置食物詳細資訊
+            const nutritionData = foodNutritionInfo[foodName];
+            if (nutritionData) {
+                nutritionSuperpower.textContent = nutritionData.superpower;
+                
+                // 設置營養資訊列表
+                nutritionInfo.innerHTML = '';
+                nutritionData.nutrition.forEach(info => {
+                    const li = document.createElement('li');
+                    li.textContent = info;
+                    nutritionInfo.appendChild(li);
+                });
+                
+                nutritionTips.textContent = nutritionData.tips;
+            } else {
+                // 如果沒有對應的營養數據，顯示預設訊息
+                nutritionSuperpower.textContent = foodSuperpowers[foodName] || "暫無詳細資訊。";
+                nutritionInfo.innerHTML = '<li>暫無詳細營養資訊</li>';
+                nutritionTips.textContent = '請嘗試其他食物查看詳細資訊。';
+            }
+            
+            // 顯示營養資訊彈窗
+            nutritionModal.style.display = 'flex';
+        }
+
+        // 新增：關閉食物營養資訊彈窗
+        function closeNutritionModal() {
+            nutritionModal.style.display = 'none';
+        }
+
+        // 顯示食物小百科中的食物資訊
+        function showFoodInfoPedia(foodName, foodEmoji) {
+            foodInfoEmoji.textContent = foodEmoji;
+            foodInfoName.textContent = foodName;
+            foodInfoDescription.textContent = foodSuperpowers[foodName] || "暫無詳細資訊。";
+            
+            foodInfoCard.style.display = 'block';
+        }
+
+        // 更新成就頁面
+        function updateAchievementPage() {
+            // 更新顧客列表
+            achievementCustomerList.innerHTML = '';
+            
+            customers.forEach(customer => {
+                const score = customerScores[customer.id] || 0;
+                const listItem = document.createElement('div');
+                listItem.className = 'customer-list-item';
+                
+                let stars = '';
+                for (let i = 0; i < 3; i++) {
+                    if (i < score) {
+                        stars += '★';
+                    } else {
+                        stars += '☆';
+                    }
+                }
+                
+                listItem.innerHTML = `
+                    <div class="customer-list-avatar">${customer.avatar}</div>
+                    <div class="customer-list-info">
+                        <div class="customer-list-name">${customer.name.split('——')[0]}</div>
+                        <div class="customer-list-stars">${stars}</div>
+                    </div>
+                `;
+                
+                achievementCustomerList.appendChild(listItem);
+            });
+            
+            // 更新徽章
+            achievementBadgesElement.innerHTML = '';
+            
+            achievementBadges.forEach(badge => {
+                const isUnlocked = achievements[badge.id] || false;
+                const badgeItem = document.createElement('div');
+                badgeItem.className = `achievement-item ${isUnlocked ? '' : 'locked'}`;
+                badgeItem.innerHTML = `
+                    <div class="achievement-emoji">${badge.emoji}</div>
+                    <div class="achievement-name">${badge.name}</div>
+                    <div class="achievement-desc">${badge.description}</div>
+                `;
+                
+                achievementBadgesElement.appendChild(badgeItem);
+            });
+        }
+
+        // 檢查並解鎖成就
+        function checkAchievements() {
+            // 彩虹大師 - 成功搭配出 5 種顏色的餐盤
+            const uniqueColors = new Set([...foodColors.vegetables, ...foodColors.fruits]);
+            if (uniqueColors.size >= 5) {
+                achievements['rainbow-master'] = true;
+            }
+            
+            // 素食幫手 - 成功幫助小文（素食者）完成餐盤
+            if (currentCustomer.id === 3 && currentScore >= 2) {
+                achievements['vegetarian-helper'] = true;
+            }
+            
+            // 控糖專家 - 成功幫助爺爺（糖尿病）搭配低GI餐盤
+            if (currentCustomer.id === 10 && currentScore >= 2) {
+                achievements['sugar-expert'] = true;
+            }
+            
+            // 運動健將 - 成功幫助小明（運動員）補充能量
+            if (currentCustomer.id === 1 && currentScore >= 2) {
+                achievements['sports-champion'] = true;
+            }
+            
+            // 鈣質英雄 - 成功幫助小華（需要補鈣）完成餐盤
+            if (currentCustomer.id === 4 && currentScore >= 2) {
+                achievements['calcium-hero'] = true;
+            }
+            
+            // 纖維大師 - 成功幫助小安（便秘）完成高纖維餐盤
+            if (currentCustomer.id === 9 && currentScore >= 2) {
+                achievements['fiber-master'] = true;
+            }
+            
+            saveAchievements();
+            updateAchievementPage();
+        }
+
+        // 顯示遊戲主頁面
+        function showGame() {
+            document.querySelectorAll('.page-modal').forEach(modal => {
+                modal.style.display = 'none';
+            });
+            customerListContainer.style.display = 'none';
+            nutritionModal.style.display = 'none';
+        }
+
+        // 顯示食物小百科
+        function showFoodPedia() {
+            document.querySelectorAll('.page-modal').forEach(modal => {
+                modal.style.display = 'none';
+            });
+            foodPediaModal.style.display = 'flex';
+            updateFoodPedia('all');
+        }
+
+        // 顯示成就頁面
+        function showAchievement() {
+            document.querySelectorAll('.page-modal').forEach(modal => {
+                modal.style.display = 'none';
+            });
+            achievementModal.style.display = 'flex';
+        }
+
+        // 顯示顧客列表
+        function showCustomerList() {
+            customerListContainer.style.display = 'block';
+            resultModal.style.display = 'none';
+        }
+
+        // 更新顧客信息
+        function updateCustomerInfo() {
+            document.querySelector('.customer-avatar').textContent = currentCustomer.avatar;
+            document.querySelector('.customer-name').textContent = currentCustomer.name;
+            document.querySelector('.customer-need').textContent = currentCustomer.need;
+            document.querySelector('.customer-detail').textContent = currentCustomer.detail;
+            
+            // 設置禁忌食物
+            setForbiddenFoods();
+        }
+
+        // 隨機選擇顧客
+        function selectRandomCustomer() {
+            const randomIndex = Math.floor(Math.random() * customers.length);
+            currentCustomer = customers[randomIndex];
+            updateCustomerInfo();
+        }
+
+        // 設置禁忌食物
+        function setForbiddenFoods() {
+            forbiddenFoods = [];
+            
+            if (currentCustomer.special.vegetarian) {
+                // 素食者不能吃動物性蛋白（除了蛋奶）
+                if (!currentCustomer.special.allowedProteins.includes("animal")) {
+                    forbiddenFoods.push("雞肉", "魚");
+                }
+            }
+            
+            if (currentCustomer.special.allergies) {
+                if (currentCustomer.special.allergies.includes("seafood")) {
+                    forbiddenFoods.push("魚");
+                }
+            }
+        }
+
+        // 設置拖放功能
+        function setupDragAndDrop() {
+            const foodItems = document.querySelectorAll('.food-item');
+            
+            foodItems.forEach(item => {
+                item.addEventListener('dragstart', dragStart);
+                item.addEventListener('dragend', dragEnd);
+                item.addEventListener('click', showFoodInfo);
+            });
+            
+            plateElement.addEventListener('dragover', dragOver);
+            plateElement.addEventListener('dragenter', dragEnter);
+            plateElement.addEventListener('dragleave', dragLeave);
+            plateElement.addEventListener('drop', drop);
+            
+            // 設置餐盤項目點擊移除功能
+            document.addEventListener('click', (e) => {
+                if (e.target.classList.contains('plate-item')) {
+                    removeFromPlate(e.target, e.target.dataset.type, e.target.dataset.name);
+                }
+            });
+        }
+
+        // 拖放事件處理函數
+        function dragStart(e) {
+            e.dataTransfer.setData('text/plain', JSON.stringify({
+                type: this.dataset.type,
+                name: this.dataset.name,
+                emoji: this.querySelector('.food-emoji').textContent,
+                quality: this.dataset.quality,
+                category: this.dataset.category,
+                allergen: this.dataset.allergen
+            }));
+            this.style.opacity = '0.7';
+        }
+
+        function dragEnd(e) {
+            this.style.opacity = '1';
+        }
+
+        function dragOver(e) {
+            e.preventDefault();
+        }
+
+        function dragEnter(e) {
+            e.preventDefault();
+            this.style.backgroundColor = '#b3e0ff';
+        }
+
+        function dragLeave(e) {
+            this.style.backgroundColor = '#e6f7ff';
+        }
+
+        function drop(e) {
+            e.preventDefault();
+            this.style.backgroundColor = '#e6f7ff';
+            
+            const data = JSON.parse(e.dataTransfer.getData('text/plain'));
+            addToPlate(data.type, data.name, data.emoji, data.quality, data.category, data.allergen);
+        }
+
+        // 添加食物到餐盤
+        function addToPlate(type, name, emoji, quality, category, allergen) {
+            // 檢查餐盤是否已滿
+            if (plateItems.length >= 12) {
+                feedbackElement.textContent = "餐盤已經滿了！請先移除一些食物再添加。";
+                adjustFeedbackFontSize();
+                return;
+            }
+            
+            // 檢查禁忌食物
+            if (forbiddenFoods.includes(name)) {
+                let message = "";
+                if (currentCustomer.special.vegetarian) {
+                    message = `哎呀！${currentCustomer.name.split('——')[0]}是素食者，不能吃${name}哦！`;
+                    errorSound.play();
+                } else if (currentCustomer.special.allergies && currentCustomer.special.allergies.includes("seafood") && name === "魚") {
+                    message = `哎呀！${currentCustomer.name.split('——')[0]}對海鮮過敏，不能吃${name}哦！`;
+                    errorSound.play();
+                }
+                
+                feedbackElement.textContent = message;
+                adjustFeedbackFontSize();
+                return;
+            }
+            
+            // 創建餐盤項目
+            const plateItem = document.createElement('div');
+            plateItem.className = `plate-item ${type}`;
+            plateItem.textContent = emoji;
+            plateItem.dataset.type = type;
+            plateItem.dataset.name = name;
+            plateItem.dataset.quality = quality;
+            plateItem.dataset.category = category;
+            plateItem.dataset.allergen = allergen;
+            plateItem.draggable = true;
+            
+            // 添加到餐盤
+            plateElement.appendChild(plateItem);
+            plateItems.push({
+                type, 
+                name, 
+                emoji, 
+                element: plateItem,
+                quality,
+                category,
+                allergen
+            });
+            
+            // 更新計數
+            foodCounts[type]++;
+            
+            // 播放音效
+            dropSound.play();
+            
+            // 添加動畫效果
+            plateItem.style.transform = 'scale(0)';
+            setTimeout(() => {
+                plateItem.style.transform = 'scale(1)';
+                plateItem.style.transition = 'transform 0.3s';
+            }, 10);
+            
+            // 記錄顏色（如果是蔬菜或水果）
+            if (type === 'vegetables' || type === 'fruits') {
+                const color = getFoodColor(name);
+                foodColors[type].add(color);
+            }
+            
+            // 更新反饋
+            updateFeedback();
+        }
+
+        // 從餐盤移除食物
+        function removeFromPlate(plateItem, type, name) {
+            // 從DOM移除
+            plateElement.removeChild(plateItem);
+            
+            // 從數組移除
+            plateItems = plateItems.filter(item => item.element !== plateItem);
+            
+            // 更新計數
+            foodCounts[type]--;
+            
+            // 更新顏色（如果是蔬菜或水果）
+            if (type === 'vegetables' || type === 'fruits') {
+                const color = getFoodColor(name);
+                foodColors[type].delete(color);
+            }
+            
+            // 更新反饋
+            updateFeedback();
+        }
+
+        // 顯示食物資訊
+        function showFoodInfo(e) {
+            const foodItem = e.currentTarget;
+            const foodName = foodItem.dataset.name;
+            const foodEmoji = foodItem.querySelector('.food-emoji').textContent;
+            const foodType = foodItem.dataset.type;
+            
+            showNutritionInfo(foodName, foodEmoji, foodType);
+        }
+
+        // 關閉食物資訊
+        function closeFoodInfo() {
+            foodInfoCard.style.display = 'none';
+        }
+
+        // 獲取食物顏色
+        function getFoodColor(name) {
+            const colorMap = {
+                '西蘭花': 'green',
+                '胡蘿蔔': 'orange',
+                '菠菜': 'green',
+                '番茄': 'red',
+                '蘋果': 'red',
+                '香蕉': 'yellow',
+                '橙子': 'orange',
+                '草莓': 'red'
+            };
+            
+            return colorMap[name] || 'unknown';
+        }
+
+        // 更新反饋
+        function updateFeedback() {
+            // 更新營養分析儀
+            updateMeter('grains', foodCounts.grains);
+            updateMeter('vegetables', foodCounts.vegetables);
+            updateMeter('fruits', foodCounts.fruits);
+            updateMeter('proteins', foodCounts.proteins);
+            
+            // 更新評語
+            updateFeedbackText();
+            
+            // 調整字體大小
+            adjustFeedbackFontSize();
+        }
+
+        // 調整反饋字體大小
+        function adjustFeedbackFontSize() {
+            const text = feedbackElement.textContent;
+            const length = text.length;
+            
+            // 根據文字長度調整字體大小
+            if (length > 100) {
+                feedbackElement.className = 'feedback-text smaller';
+            } else if (length > 60) {
+                feedbackElement.className = 'feedback-text small';
+            } else {
+                feedbackElement.className = 'feedback-text';
+            }
+        }
+
+        // 更新儀表
+        function updateMeter(category, count) {
+            const meterDots = document.querySelectorAll(`.${category}-meter .meter-dot`);
+            
+            meterDots.forEach((dot, index) => {
+                setTimeout(() => {
+                    if (index < count) {
+                        dot.classList.add('active');
+                    } else {
+                        dot.classList.remove('active');
+                    }
+                }, index * 100);
+            });
+        }
+
+        // 更新評語
+        function updateFeedbackText() {
+            if (plateItems.length === 0) {
+                feedbackElement.textContent = "請開始為顧客設計餐盤！";
+                return;
+            }
+            
+            let feedback = "";
+            const customerScoring = currentCustomer.scoring;
+            const customerName = currentCustomer.name.split('——')[0];
+            
+            // 檢查各類食物數量是否符合顧客需求
+            if (foodCounts.grains < customerScoring.grains.min) {
+                feedback += `${customerName}需要更多穀物類食物提供能量！`;
+            } else if (foodCounts.grains > customerScoring.grains.max) {
+                feedback += `${customerName}的穀物類食物有點多，適量就好！`;
+            }
+            
+            if (foodCounts.vegetables < customerScoring.vegetables.min) {
+                feedback += ` ${customerName}需要更多蔬菜補充維生素和纖維！`;
+            } else if (foodCounts.vegetables > customerScoring.vegetables.max) {
+                feedback += ` ${customerName}的蔬菜很棒，但也要搭配其他食物哦！`;
+            }
+            
+            if (foodCounts.fruits < customerScoring.fruits.min) {
+                feedback += ` ${customerName}需要水果補充維生素！`;
+            } else if (foodCounts.fruits > customerScoring.fruits.max) {
+                feedback += ` ${customerName}的水果很棒，但也要適量哦！`;
+            }
+            
+            if (foodCounts.proteins < customerScoring.proteins.min) {
+                feedback += ` ${customerName}需要蛋白質幫助身體修復和生長！`;
+            } else if (foodCounts.proteins > customerScoring.proteins.max) {
+                feedback += ` ${customerName}的蛋白質很營養，但吃太多可能會有點負擔呢。`;
+            }
+            
+            // 檢查食物質量
+            if (customerScoring.grains.quality === "high") {
+                const hasHighQualityGrains = plateItems.some(item => 
+                    item.type === 'grains' && item.quality === 'high'
+                );
+                if (!hasHighQualityGrains && foodCounts.grains > 0) {
+                    feedback += ` 試試為${customerName}選擇全麥麵包或糙米等全穀類，更有營養！`;
+                }
+            }
+            
+            // 如果沒有特別問題，給予正面反饋
+            if (feedback === "") {
+                feedback = "很棒！現在的比例很符合" + customerName + "的需求！";
+            }
+            
+            feedbackElement.textContent = feedback;
+        }
+
+        // 完成餐盤
+        function completeMeal() {
+            if (plateItems.length === 0) {
+                feedbackElement.textContent = "餐盤是空的！請先添加一些食物。";
+                adjustFeedbackFontSize();
+                return;
+            }
+            
+            // 計算評分
+            currentScore = calculateScore();
+            
+            // 更新顧客最高分數
+            if (currentScore > customerScores[currentCustomer.id]) {
+                customerScores[currentCustomer.id] = currentScore;
+                saveCustomerScores();
+                updateCustomerList();
+            }
+            
+            // 檢查並解鎖成就
+            checkAchievements();
+            
+            // 顯示結果
+            showResult(currentScore);
+        }
+
+        // 計算評分
+        function calculateScore() {
+            // 檢查禁忌食物
+            for (const item of plateItems) {
+                if (forbiddenFoods.includes(item.name)) {
+                    return 0; // 有禁忌食物直接0分
+                }
+            }
+            
+            const customerScoring = currentCustomer.scoring;
+            let score = 0;
+            let points = 0;
+            let totalPoints = 0;
+            
+            // 檢查各類食物數量
+            const categories = ['grains', 'vegetables', 'fruits', 'proteins'];
+            
+            categories.forEach(category => {
+                const count = foodCounts[category];
+                const scoring = customerScoring[category];
+                totalPoints += 2; // 每類最多2分
+                
+                // 數量符合理想範圍
+                if (count >= scoring.min && count <= scoring.max) {
+                    points += 1;
+                    
+                    // 數量接近理想值
+                    if (count === scoring.ideal) {
+                        points += 1;
+                    }
+                }
+                
+                // 檢查食物質量
+                if (scoring.quality === "high") {
+                    const hasHighQuality = plateItems.some(item => 
+                        item.type === category && item.quality === 'high'
+                    );
+                    if (hasHighQuality) {
+                        points += 0.5;
+                    }
+                }
+            });
+            
+            // 計算星級
+            const percentage = points / totalPoints;
+            
+            if (percentage >= 0.9) {
+                score = 3; // 3星
+            } else if (percentage >= 0.7) {
+                score = 2; // 2星
+            } else if (percentage >= 0.5) {
+                score = 1; // 1星
+            }
+            
+            return score;
+        }
+
+        // 顯示結果
+        function showResult(score) {
+            // 設置結果內容
+            let title, stars, message;
+            const customerName = currentCustomer.name.split('——')[0];
+            
+            // 檢查是否有禁忌食物
+            let hasForbiddenFood = false;
+            let forbiddenFoodName = "";
+            
+            for (const item of plateItems) {
+                if (forbiddenFoods.includes(item.name)) {
+                    hasForbiddenFood = true;
+                    forbiddenFoodName = item.name;
+                    break;
+                }
+            }
+            
+            if (hasForbiddenFood) {
+                title = "餐盤有問題！";
+                stars = "";
+                if (currentCustomer.special.vegetarian) {
+                    message = `哎呀！${customerName}是素食者，不能吃${forbiddenFoodName}哦！請重新設計餐盤。`;
+                } else if (currentCustomer.special.allergies && currentCustomer.special.allergies.includes("seafood") && forbiddenFoodName === "魚") {
+                    message = `哎呀！${customerName}對海鮮過敏，不能吃${forbiddenFoodName}哦！請重新設計餐盤。`;
+                }
+                
+                // 播放錯誤音效
+                errorSound.play();
+            } else {
+                switch(score) {
+                    case 3:
+                        title = "營養大師！";
+                        stars = "★★★";
+                        message = generateDetailedMessage(score);
+                        // 播放成功音效
+                        successSound.play();
+                        break;
+                    case 2:
+                        title = "做得不錯！";
+                        stars = "★★";
+                        message = generateDetailedMessage(score);
+                        break;
+                    case 1:
+                        title = "再試試看！";
+                        stars = "★";
+                        message = generateDetailedMessage(score);
+                        break;
+                    default:
+                        title = "需要改進";
+                        stars = "";
+                        message = generateDetailedMessage(score);
+                }
+            }
+            
+            resultTitle.textContent = title;
+            resultMessage.textContent = message;
+            
+            // 設置星星動畫
+            const starElements = document.querySelectorAll('.star');
+            starElements.forEach((star, index) => {
+                star.textContent = index < score ? '★' : '☆';
+                star.classList.remove('fly-in');
+                
+                setTimeout(() => {
+                    star.classList.add('fly-in');
+                }, index * 300);
+            });
+            
+            // 生成改善建議
+            if (score < 2) {
+                improvementTips.style.display = 'block';
+                improvementTipsList.innerHTML = generateImprovementTips();
+            } else {
+                improvementTips.style.display = 'none';
+            }
+            
+            // 根據分數顯示/隱藏按鈕
+            if (score >= 2) {
+                nextButton.style.display = 'block';
+            } else {
+                nextButton.style.display = 'none';
+            }
+            
+            // 顯示結果彈窗
+            resultModal.style.display = 'flex';
+        }
+
+        // 生成詳細結果訊息
+        function generateDetailedMessage(score) {
+            const customerName = currentCustomer.name.split('——')[0];
+            const customerScoring = currentCustomer.scoring;
+            
+            let message = "";
+            
+            if (score === 3) {
+                message = `完美餐盤！你為${customerName}設計的餐盤非常符合需求！`;
+                
+                // 根據顧客特點添加具體讚賞
+                if (currentCustomer.special.highEnergy) {
+                    message += ` 你提供了${foodCounts.grains}份穀物來補充能量，還有${foodCounts.proteins}份蛋白質來修復肌肉。${customerName}一定能贏得比賽！`;
+                } else if (currentCustomer.special.weightControl) {
+                    message += ` 你選擇了低熱量但飽足感強的食物組合，${foodCounts.vegetables}份蔬菜提供飽足感，${foodCounts.grains}份全穀類提供穩定能量。`;
+                } else if (currentCustomer.special.diabetes) {
+                    message += ` 你選擇了低升糖指數的食物，${foodCounts.vegetables}份蔬菜幫助控制血糖，${foodCounts.grains}份全穀類提供穩定能量。`;
+                } else if (currentCustomer.special.vegetarian) {
+                    message += ` 你選擇了適合素食者的蛋白質來源，如豆腐和雞蛋，確保${customerName}獲得足夠營養。`;
+                } else {
+                    message += ` 你提供了均衡的營養，包含${foodCounts.grains}份穀物、${foodCounts.vegetables}份蔬菜、${foodCounts.fruits}份水果和${foodCounts.proteins}份蛋白質。`;
+                }
+            } else if (score === 2) {
+                message = `不錯哦！這是一份合格的餐盤，但還可以更好。`;
+                
+                // 提供改進建議
+                if (foodCounts.grains < customerScoring.grains.ideal) {
+                    message += ` 試著再加${customerScoring.grains.ideal - foodCounts.grains}份穀物類食物。`;
+                } else if (foodCounts.grains > customerScoring.grains.ideal) {
+                    message += ` 穀物類食物有點多，減少${foodCounts.grains - customerScoring.grains.ideal}份會更好。`;
+                }
+                
+                if (foodCounts.vegetables < customerScoring.vegetables.ideal) {
+                    message += ` 再加${customerScoring.vegetables.ideal - foodCounts.vegetables}份蔬菜會更均衡。`;
+                }
+            } else {
+                message = `嗯...這個餐盤的營養好像不太符合${customerName}的需求。`;
+                
+                // 提供具體建議
+                if (foodCounts.grains < customerScoring.grains.min) {
+                    message += ` ${customerName}需要至少${customerScoring.grains.min}份穀物類食物。`;
+                } else if (foodCounts.grains > customerScoring.grains.max) {
+                    message += ` 穀物類食物太多，最多${customerScoring.grains.max}份就夠了。`;
+                }
+                
+                if (foodCounts.vegetables < customerScoring.vegetables.min) {
+                    message += ` 需要至少${customerScoring.vegetables.min}份蔬菜。`;
+                }
+            }
+            
+            return message;
+        }
+
+        // 生成改善建議
+        function generateImprovementTips() {
+            const customerScoring = currentCustomer.scoring;
+            let tipsHTML = '';
+            
+            // 檢查各類食物數量
+            if (foodCounts.grains < customerScoring.grains.min) {
+                tipsHTML += `<li>增加${customerScoring.grains.min - foodCounts.grains}份穀物類食物</li>`;
+            } else if (foodCounts.grains > customerScoring.grains.max) {
+                tipsHTML += `<li>減少${foodCounts.grains - customerScoring.grains.max}份穀物類食物</li>`;
+            }
+            
+            if (foodCounts.vegetables < customerScoring.vegetables.min) {
+                tipsHTML += `<li>增加${customerScoring.vegetables.min - foodCounts.vegetables}份蔬菜</li>`;
+            } else if (foodCounts.vegetables > customerScoring.vegetables.max) {
+                tipsHTML += `<li>減少${foodCounts.vegetables - customerScoring.vegetables.max}份蔬菜</li>`;
+            }
+            
+            if (foodCounts.fruits < customerScoring.fruits.min) {
+                tipsHTML += `<li>增加${customerScoring.fruits.min - foodCounts.fruits}份水果</li>`;
+            } else if (foodCounts.fruits > customerScoring.fruits.max) {
+                tipsHTML += `<li>減少${foodCounts.fruits - customerScoring.fruits.max}份水果</li>`;
+            }
+            
+            if (foodCounts.proteins < customerScoring.proteins.min) {
+                tipsHTML += `<li>增加${customerScoring.proteins.min - foodCounts.proteins}份蛋白質</li>`;
+            } else if (foodCounts.proteins > customerScoring.proteins.max) {
+                tipsHTML += `<li>減少${foodCounts.proteins - customerScoring.proteins.max}份蛋白質</li>`;
+            }
+            
+            // 檢查食物質量
+            if (customerScoring.grains.quality === "high") {
+                const hasHighQualityGrains = plateItems.some(item => 
+                    item.type === 'grains' && item.quality === 'high'
+                );
+                if (!hasHighQualityGrains && foodCounts.grains > 0) {
+                    tipsHTML += `<li>選擇全麥麵包或糙米等全穀類食物</li>`;
+                }
+            }
+            
+            return tipsHTML;
+        }
+
+        // 重新設計餐盤
+        function retryMeal() {
+            // 隱藏結果彈窗
+            resultModal.style.display = 'none';
+        }
+
+        // 重置餐盤
+        function resetPlate() {
+            // 清空餐盤
+            plateElement.innerHTML = '';
+            plateItems = [];
+            
+            // 重置計數
+            foodCounts = {
+                grains: 0,
+                vegetables: 0,
+                fruits: 0,
+                proteins: 0
+            };
+            
+            foodColors = {
+                vegetables: new Set(),
+                fruits: new Set()
+            };
+            
+            // 更新反饋
+            updateFeedback();
+        }
+
+        // 下一局
+        function nextRound() {
+            // 隱藏結果彈窗
+            resultModal.style.display = 'none';
+            
+            // 重置餐盤
+            resetPlate();
+            
+            // 選擇新顧客
+            selectRandomCustomer();
+        }
+
+        // 初始化遊戲
+        window.addEventListener('DOMContentLoaded', initGame);
+    </script>
+
+</body></html>
